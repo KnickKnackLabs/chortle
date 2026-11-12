@@ -1,7 +1,9 @@
 [settings]
 quiet = true
-task_output = "interleave"
 experimental = true
+
+[settings.task]
+output = "interleave"
 
 [plugins]
 shiv = "https://github.com/KnickKnackLabs/vfox-shiv"
