@@ -2,6 +2,12 @@
 
 Creates a Unix socket for submitting prompts to a live session.
 
+## Installation
+
+```sh
+pi install npm:@knickknacklabs/pi-session-inbox
+```
+
 ## Usage
 
 Ensure you have a directory ready before starting Pi:
