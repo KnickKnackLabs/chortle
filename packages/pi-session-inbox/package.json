@@ -1,20 +1,34 @@
 {
   "name": "@knickknacklabs/pi-session-inbox",
+  "description": "Submits prompts to a live Pi session over a Unix socket.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KnickKnackLabs/chortle.git",
+    "directory": "packages/pi-session-inbox"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
-  "private": true,
+  "files": [
+    "src/*.ts",
+    "!src/*.test.ts"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./protocol": "./src/protocol.ts"
   },
   "pi": {
-    "extensions": [
-      "./src/index.ts"
-    ]
+    "extensions": ["./src/index.ts"]
   },
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": "*"
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
   },
-  "dependencies": {
+  "devDependencies": {
     "typebox": "catalog:"
   }
 }
