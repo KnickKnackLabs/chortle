@@ -8,6 +8,12 @@ Creates a Unix socket for submitting prompts to a live session.
 pi install npm:@knickknacklabs/pi-session-inbox
 ```
 
+To install the sender:
+
+```sh
+bun add -g @knickknacklabs/pi-session-inbox
+```
+
 ## Usage
 
 Ensure you have a directory ready before starting Pi:
@@ -15,6 +21,11 @@ Ensure you have a directory ready before starting Pi:
 ```sh
 export SESSION_INBOX_DIR="$HOME/.pi/inbox"
 mkdir -p -m 700 "$SESSION_INBOX_DIR"
+```
+
+```sh
+pi-session-send <session-id> "Hello!"
+echo "Hello!" | pi-session-send <session-id>
 ```
 
 _Consider restricting access to the inbox directory._
