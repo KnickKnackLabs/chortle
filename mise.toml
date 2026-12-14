@@ -5,10 +5,15 @@ experimental = true
 [settings.task]
 output = "interleave"
 
+[task_config]
+includes = ["tasks"]
+
 [plugins]
 shiv = "https://github.com/KnickKnackLabs/vfox-shiv"
 
 [tools]
 bun = "latest"
 pi = "latest"
+
+# Knick Knack Labs
 "shiv:readme" = "0.3"
