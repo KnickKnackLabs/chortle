@@ -3,7 +3,9 @@
   "description": "Submits prompts to a live Pi session over a Unix socket.",
   "version": "0.1.0",
   "license": "MIT",
-  "keywords": ["pi-package"],
+  "keywords": [
+    "pi-package"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KnickKnackLabs/chortle.git",
@@ -22,7 +24,9 @@
     "./protocol": "./src/protocol.ts"
   },
   "pi": {
-    "extensions": ["./src/index.ts"]
+    "extensions": [
+      "./src/index.ts"
+    ]
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",

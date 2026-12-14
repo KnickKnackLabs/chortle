@@ -17,11 +17,11 @@ _Consider restricting access to the inbox directory._
 
 Prompts can span multiple lines and are terminated by a null byte (`\0`)
 
-| | |
-| --- | --- |
-| `accepted` | Pi accepted the prompt. |
-| `busy` | Pi is busy. Try again later. |
-| `error: <message>` | The prompt was rejected. |
+|                    |                              |
+| ------------------ | ---------------------------- |
+| `accepted`         | Pi accepted the prompt.      |
+| `busy`             | Pi is busy. Try again later. |
+| `error: <message>` | The prompt was rejected.     |
 
 ```
 $SESSION_INBOX_DIR/
