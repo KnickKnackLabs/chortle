@@ -6,7 +6,7 @@ import type {
   ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
 
-import { MESSAGE_DELIMITER, type Entry, type Response } from "./protocol";
+import { type Entry, MESSAGE_DELIMITER, type Response } from "./protocol";
 
 function handlePrompt(pi: ExtensionAPI, ctx: ExtensionContext) {
   return (text: string): Response => {

@@ -1,9 +1,9 @@
-name: Publish mise-to-pi
+name: Publish package
 
 on:
   push:
     tags:
-      - "mise-to-pi-v*"
+      - "*-v*"
 
 permissions:
   contents: read
@@ -23,16 +23,26 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
+      - name: Install tools
+        uses: jdx/mise-action@v4
 
-      - name: Verify release tag
-        working-directory: packages/mise-to-pi
+      - name: Resolve and verify package
+        id: package
         run: |
-          jq -e 'env.GITHUB_REF_NAME == ("mise-to-pi-v" + .version)' \
-            package.json
+          name="${GITHUB_REF_NAME%-v*}"
+          [[ "$name" =~ ^[a-z0-9][a-z0-9-]*$ ]] || exit 1
+
+          jq -e --arg name "$name" '
+            .name == ("@knickknacklabs/" + $name) and
+            .private != true and
+            env.GITHUB_REF_NAME == ($name + "-v" + .version)
+          ' "packages/$name/package.json"
+
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Pack package
+        working-directory: packages/${{ steps.package.outputs.name }}
+        run: bun pm pack --ignore-scripts --filename "$RUNNER_TEMP/package.tgz"
 
       - name: Publish package
-        working-directory: packages/mise-to-pi
-        run: npm publish
+        run: mise exec node@24 -- npm publish "$RUNNER_TEMP/package.tgz" --access public
