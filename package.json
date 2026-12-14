@@ -5,13 +5,22 @@
   "workspaces": [
     "packages/*"
   ],
+  "catalog": {
+    "@biomejs/biome": "^2.6.11",
+    "@earendil-works/pi-ai": "1.3.0",
+    "@earendil-works/pi-coding-agent": "1.3.0",
+    "@types/bun": "^1.4.5",
+    "commander": "^15.1.0",
+    "dedent": "^1.7.2"
+  },
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",
     "@earendil-works/pi-coding-agent": "*"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.2",
-    "@earendil-works/pi-ai": "1.3.0",
-    "@earendil-works/pi-coding-agent": "1.3.0"
+    "@biomejs/biome": "catalog:",
+    "@earendil-works/pi-ai": "catalog:",
+    "@earendil-works/pi-coding-agent": "catalog:",
+    "@types/bun": "catalog:"
   }
 }
