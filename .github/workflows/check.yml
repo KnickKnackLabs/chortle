@@ -25,7 +25,7 @@ jobs:
         run: bun test
 
       - name: Lint and format
-        run: mise run check:lint
+        run: mise run dev:lint
 
       - name: Check package
-        run: mise run check:package
+        run: mise run dev:package

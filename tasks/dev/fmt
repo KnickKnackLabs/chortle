@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Format files with Biome"
+set -euo pipefail
+
+cd "${MISE_CONFIG_ROOT}"
+exec bun run biome format . --write
