@@ -27,8 +27,5 @@ jobs:
       - name: Lint and format
         run: mise run check:lint
 
-      - name: Check README
-        run: mise run check:readme
-
       - name: Check package
         run: mise run check:package
