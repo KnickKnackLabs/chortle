@@ -1,12 +1,26 @@
 # pi-session-inbox
 
-Creates a Unix socket for submitting prompts to a live session.
+Sets up a Unix socket for submitting prompts to a live Pi session.
 
-## Installation
+## Extension
+
+To install the extension in Pi:
 
 ```sh
 pi install npm:@knickknacklabs/pi-session-inbox
 ```
+
+### Usage
+
+Ensure you have a directory ready before starting Pi:
+
+```sh
+SESSION_INBOX_DIR="$HOME/.pi/inbox" pi
+```
+
+_Consider restricting access to the inbox directory._
+
+### Client (sender)
 
 To install the sender:
 
@@ -14,31 +28,24 @@ To install the sender:
 bun add -g @knickknacklabs/pi-session-inbox
 ```
 
-## Usage
-
-Ensure you have a directory ready before starting Pi:
-
-```sh
-export SESSION_INBOX_DIR="$HOME/.pi/inbox"
-mkdir -p -m 700 "$SESSION_INBOX_DIR"
-```
+This will make a `pi-session-send` command available:
 
 ```sh
 pi-session-send <session-id> "Hello!"
 echo "Hello!" | pi-session-send <session-id>
 ```
 
-_Consider restricting access to the inbox directory._
-
 ## Protocol
 
 Prompts can span multiple lines and are terminated by a null byte (`\0`)
 
-|                    |                              |
+| response           | description                  |
 | ------------------ | ---------------------------- |
 | `accepted`         | Pi accepted the prompt.      |
 | `busy`             | Pi is busy. Try again later. |
 | `error: <message>` | The prompt was rejected.     |
+
+## Files layout
 
 ```
 $SESSION_INBOX_DIR/
