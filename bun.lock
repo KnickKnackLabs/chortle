@@ -31,14 +31,12 @@
     },
     "packages/pi-session-inbox": {
       "name": "@knickknacklabs/pi-session-inbox",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "bin": {
-        "pi-session-send": "./src/cli.ts",
-      },
-      "dependencies": {
-        "commander": "catalog:",
+        "pi-session-send": "./dist/cli.js",
       },
       "devDependencies": {
+        "commander": "catalog:",
         "typebox": "catalog:",
       },
       "peerDependencies": {

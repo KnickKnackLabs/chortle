@@ -1,7 +1,7 @@
 {
   "name": "@knickknacklabs/pi-session-inbox",
   "description": "Submits prompts to a live Pi session over a Unix socket.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "keywords": [
     "pi-package"
@@ -15,16 +15,20 @@
     "access": "public"
   },
   "type": "module",
+  "scripts": {
+    "build": "bun build src/cli.ts --target=bun --outfile=dist/cli.js"
+  },
   "files": [
     "src/*.ts",
-    "!src/*.test.ts"
+    "!src/*.test.ts",
+    "dist/cli.js"
   ],
   "exports": {
     ".": "./src/index.ts",
     "./protocol": "./src/protocol.ts"
   },
   "bin": {
-    "pi-session-send": "./src/cli.ts"
+    "pi-session-send": "./dist/cli.js"
   },
   "pi": {
     "extensions": [
@@ -35,10 +39,8 @@
     "@earendil-works/pi-coding-agent": "*",
     "typebox": "*"
   },
-  "dependencies": {
-    "commander": "catalog:"
-  },
   "devDependencies": {
+    "commander": "catalog:",
     "typebox": "catalog:"
   }
 }

@@ -1,34 +1,55 @@
 #!/usr/bin/env bash
-#MISE description="Smoke-test packaged CLIs"
+#MISE description="Build, pack and smoke-test workspace packages"
+#USAGE arg "[package]" help="Package to build (defaults to all)"
+
+pack() (
+  set -euo pipefail
+
+  local package="$1" dist="$2"
+  local scratch bin
+
+  scratch=$(mktemp -d)
+  trap 'rm -rf -- "${scratch:?}"' EXIT
+
+  cd "$MISE_CONFIG_ROOT/packages/$package"
+  bin=$(bun -p 'Object.keys(require("./package.json").bin)[0]')
+
+  bun run --if-present build
+  bun pm pack --ignore-scripts --filename "$scratch/$package.tgz"
+
+  cd "$scratch"
+  printf '%s\n' '{"name": "package-smoke", "private": true}' > package.json
+  bun add --ignore-scripts --omit=peer "$scratch/$package.tgz"
+
+  "./node_modules/.bin/$bin" --help | grep -F "Usage: $bin"
+  mv "$scratch/$package.tgz" "$dist"
+)
 
 main() (
   set -euo pipefail
 
-  local scratch
-  scratch=$(mktemp -d)
+  local selected="${usage_package:-}"
+  local dist="$MISE_CONFIG_ROOT/dist"
+  local package
+  local matched=false
 
-  trap 'rm -rf -- "${scratch:?}"' EXIT
+  mkdir -p "$dist"
+  cd "$MISE_CONFIG_ROOT/packages"
 
-  smoke() (
-    local package=$1
-    local bin="${2:-$package}"
-    local consumer="${scratch}/${package}"
+  for package in *; do
+    [[ -f "$package/package.json" ]] || continue
+    [[ -z "$selected" || "$selected" == "$package" ]] || continue
 
-    cd "${MISE_CONFIG_ROOT}/packages/${package}"
-    bun pm pack --ignore-scripts --filename "${scratch}/${package}.tgz"
+    pack "$package" "$dist"
+    matched=true
+  done
 
-    mkdir "$consumer"
-    cd "$consumer"
-    printf '%s\n' '{"name": "package-smoke", "private": true}' > package.json
-    bun add --ignore-scripts "${scratch}/${package}.tgz"
+  if [[ "$matched" == false ]]; then
+    printf 'No matching package: %s\n' "$selected" >&2
+    return 1
+  fi
 
-    ./node_modules/.bin/${bin} --help | grep -F "Usage: ${bin}"
-  )
-
-  smoke mise-to-pi
-  smoke pi-session-inbox pi-session-send
-
-  printf '%s\n' 'Package smoke tests passed.'
+  printf 'Packages ready in %s\n' "$dist"
 )
 
 main "$@"

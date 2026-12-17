@@ -40,9 +40,11 @@ jobs:
 
           echo "name=$name" >> "$GITHUB_OUTPUT"
 
-      - name: Pack package
-        working-directory: packages/${{ steps.package.outputs.name }}
-        run: bun pm pack --ignore-scripts --filename "$RUNNER_TEMP/package.tgz"
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build, pack and smoke-test packages
+        run: mise run dev:package "${{ steps.package.outputs.name }}"
 
       - name: Publish package
-        run: mise exec node@24 -- npm publish "$RUNNER_TEMP/package.tgz" --access public
+        run: mise exec node@24 -- npm publish "dist/${{ steps.package.outputs.name }}.tgz" --access public
