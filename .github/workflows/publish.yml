@@ -47,4 +47,4 @@ jobs:
         run: mise run dev:package "${{ steps.package.outputs.name }}"
 
       - name: Publish package
-        run: mise exec node@24 -- npm publish "dist/${{ steps.package.outputs.name }}.tgz" --access public
+        run: mise exec node@24 -- npm publish "$GITHUB_WORKSPACE/dist/${{ steps.package.outputs.name }}.tgz" --access public
